@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Users</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_panel.css') }}">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="{{url_for('admin_dashboard')}}">Dashboard</a>
+    <a href="{{url_for('admin_complaints')}}">Complaints</a>
+    <a href="{{url_for('admin_users')}}" class="active">Users</a>
+    <a href="{{url_for('admin_add_workers')}}">Add Workers</a>
+    <a href="{{url_for('admin_leaderboard')}}">Leaderboard</a>
+
+    <div class="logout-btn">
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+    <h2 class="page-title">All Users</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Username</th>
+                    <th>Email</th>
+                    <th>Points</th>
+                   
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for user in users %}
+                <tr>
+                    <td>{{ user[0] }}</td>
+                    <td>{{ user[1] }}</td>
+                    <td>{{ user[2] }}</td>
+                    <td>
+                        <span class="badge points">{{ user[3] }}</span>
+                    </td>
+                    <td>{{ user[4] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

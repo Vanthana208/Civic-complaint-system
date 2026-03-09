@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raise Complaint | Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/user.css') }}">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        /* Additional styling specific to form elements */
+        .form-container {
+            background: #ffffff;
+            padding: 40px;
+            border-radius: 24px;
+            border: 1px solid #e2e8f0;
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05);
+            max-width: 700px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #475569;
+            font-size: 0.9rem;
+        }
+
+        input[type="text"], 
+        textarea {
+            width: 100%;
+            padding: 14px 16px;
+            border: 1.5px solid #e2e8f0;
+            border-radius: 12px;
+            font-family: inherit;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+            background: #f8fafc;
+        }
+
+        input[type="text"]:focus, 
+        textarea:focus {
+            outline: none;
+            border-color: #6366f1;
+            background: #fff;
+            box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        input[type="file"] {
+            padding: 10px 0;
+            color: #64748b;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            color: white;
+            padding: 14px 28px;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            width: 100%;
+            margin-top: 10px;
+            box-shadow: 0 4px 6px -1px rgba(79, 70, 229, 0.3);
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 15px -3px rgba(79, 70, 229, 0.4);
+            filter: brightness(1.1);
+        }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2><i data-lucide="layout-grid"></i> Dashboard</h2>
+        <nav>
+            <a href="{{ url_for('dashboard') }}"><i data-lucide="home"></i> Overview</a>
+            <a href="{{ url_for('raise_complaint') }}" style="background: rgba(255, 255, 255, 0.2); color: white;">
+                <i data-lucide="send"></i> Raise Complaint
+            </a>
+            <a href="{{ url_for('my_complaints') }}"><i data-lucide="list-checks"></i> Track Complaints</a>
+            <a href="{{ url_for('user_leaderboard') }}"></i> Leaderboard</a>
+        </nav>
+        <div class="logout-btn">
+            <a href="{{ url_for('logout') }}"><i data-lucide="log-out"></i> Sign Out</a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <section class="header-section">
+            <h1>Raise a Complaint</h1>
+            <p>Please provide details about the issue. Our team will review it shortly.</p>
+        </section>
+
+        <div class="form-container">
+            <form method="POST" enctype="multipart/form-data">
+                <div class="form-group">
+                    <label>Complaint Title</label>
+                    <input type="text" name="title" placeholder="e.g. Street light not working" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Detailed Description</label>
+                    <textarea name="description" placeholder="Describe the issue in detail..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="location" placeholder="Enter the area or address" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Upload Supporting Image (Optional)</label>
+                    <input type="file" name="image" accept="image/*">
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Complaint</button>
+            </form>
+        </div>
+    </main>
+
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>

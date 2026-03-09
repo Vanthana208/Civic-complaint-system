@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Complaints</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_panel.css') }}">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="{{url_for('admin_dashboard')}}">Dashboard</a>
+    <a href="{{url_for('admin_complaints')}}" class="active">Complaints</a>
+    <a href="{{url_for('admin_users')}}">Users</a>
+    <a href="{{url_for('admin_add_workers')}}">Add Workers</a>
+    <a href="{{url_for('admin_leaderboard')}}">Leaderboard</a>
+
+    <div class="logout-btn">
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+    <h2 class="page-title">All Complaints</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Issue Title</th>
+                    <th>User Name</th>
+                    <th>Status</th>
+                    <th>User Verification</th>
+                    <th>Resolved Image</th>
+                    <th>Admin Verification</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for c in complaints %}
+                <tr>
+                    <td>{{ c[0] }}</td>
+                    <td>{{ c[1] }}</td>
+                    <td>{{ c[2] }}</td>
+                    <td>
+                        <span class="badge status">{{ c[3] }}</span>
+                    </td>
+                    <td>{{ c[4] }}</td>
+                    <td>
+                        {% if c[5] %}
+                        <img src="{{ url_for('static', filename='uploads/' ~ c[5]) }}" class="resolved-img">
+                        {% else %}
+                        N/A
+                        {% endif %}
+                    </td>
+                    <td>
+                        <span class="badge admin">{{ c[6] }}</span>
+                    </td>
+                    <td>
+                        {% if c[6] == 'pending' %}
+                            <a href="{{ url_for('admin_verify_complaint', complaint_id=c[0], action='genuine') }}" class="btn genuine">Genuine</a>
+                            <a href="{{ url_for('admin_verify_complaint', complaint_id=c[0], action='fake') }}" class="btn fake">Fake</a>
+                        {% else %}
+                            <span class="verified-text">Verified</span>
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+</body>
+</html>

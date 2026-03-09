@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Dashboard</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        :root {
+            --sidebar-gradient: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            --main-bg: #ffffff;
+            --text-main: #1e293b;
+            --sidebar-width: 280px;
+            --accent-soft: #f1f5f9;
+        }
+
+        * {
+            box-sizing: border-box;
+            transition: all 0.2s ease-in-out;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            margin: 0;
+            display: flex;
+            height: 100vh;
+            background-color: var(--main-bg);
+            color: var(--text-main);
+            overflow: hidden;
+        }
+
+        /* Animated Sidebar Background */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(-45deg, #4f46e5, #9333ea, #2563eb);
+            background-size: 400% 400%;
+            animation: sideGradient 10s ease infinite;
+            color: white;
+            display: flex;
+            flex-direction: column;
+            padding: 2.5rem 1.5rem;
+            box-shadow: 4px 0 25px rgba(0,0,0,0.1);
+            z-index: 10;
+        }
+
+        @keyframes sideGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .sidebar h2 {
+            font-weight: 700;
+            font-size: 1.4rem;
+            margin-bottom: 3rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            letter-spacing: -0.5px;
+        }
+
+        .sidebar nav {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .sidebar a {
+            text-decoration: none;
+            color: rgba(255, 255, 255, 0.8);
+            padding: 12px 16px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .sidebar a:hover {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            transform: translateX(4px);
+        }
+
+        .logout-btn {
+            margin-top: auto;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            padding-top: 20px;
+        }
+
+        .logout-btn a {
+            color: #fecaca;
+        }
+
+        .logout-btn a:hover {
+            background: rgba(248, 113, 113, 0.2);
+            color: white;
+        }
+
+        /* Main Area (Clean White) */
+        .main {
+            flex-grow: 1;
+            padding: 4rem;
+            background-color: var(--main-bg);
+            overflow-y: auto;
+        }
+
+        .header-section {
+            margin-bottom: 3rem;
+        }
+
+        .header-section h1 {
+            font-size: 2.2rem;
+            font-weight: 700;
+            margin: 0;
+            color: #0f172a;
+        }
+
+        .header-section p {
+            color: #64748b;
+            font-size: 1.1rem;
+            margin-top: 8px;
+        }
+
+        /* Stats Grid for Visual Interest */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 2rem;
+        }
+
+        .stat-card {
+            background: var(--accent-soft);
+            padding: 24px;
+            border-radius: 20px;
+            border: 1px solid #e2e8f0;
+        }
+
+        .stat-card h3 {
+            margin: 0;
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: #64748b;
+        }
+
+        .stat-card .value {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-top: 10px;
+            color: #1e293b;
+        }
+
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2><i data-lucide="layout-grid"></i> Dashboard</h2>
+        
+        <nav>
+            <a href="{{ url_for('dashboard') }}" style="background: rgba(255, 255, 255, 0.2); color: white;">
+                <i data-lucide="home"></i> Overview
+            </a>
+            <a href="{{ url_for('raise_complaint') }}">
+                <i data-lucide="send"></i> Raise Complaint
+            </a>
+            <a href="{{ url_for('my_complaints') }}">
+                <i data-lucide="list-checks"></i> Track Complaints
+            </a>
+            <a href="{{ url_for('user_leaderboard') }}">
+                <i data-lucide="bar-chart-3"></i> Leaderboard
+            </a>
+        </nav>
+
+        <div class="logout-btn">
+            <a href="{{ url_for('logout') }}">
+                <i data-lucide="log-out"></i> Sign Out
+            </a>
+        </div>
+    </aside>
+
+    <main class="main">
+        <section class="header-section">
+            <h1>Welcome, {{ username }}</h1>
+            <p>Here is what's happening with your account today.</p>
+        </section>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <h3>Total Raised</h3>
+                <div class="value">{{total_complaints}}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Resolved</h3>
+                <div class="value" style="color: #10b981;">{{resolved_complaints}}</div>
+            </div>
+            <div class="stat-card">
+                <h3>Verified</h3>
+                <div class="value" style="color: #f59e0b;">{{verified_complaints}}</div>
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; padding: 30px; border-left: 4px solid #6366f1; background: #f8fafc; border-radius: 0 16px 16px 0;">
+            <p style="margin: 0; color: #475569; font-weight: 500;">
+                Quick Tip: Use the "Track Complaints" section to see real-time updates on your active tickets.
+            </p>
+        </div>
+    </main>
+
+    <script>
+      lucide.createIcons();
+    </script>
+</body>
+</html>

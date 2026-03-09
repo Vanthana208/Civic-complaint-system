@@ -1,0 +1,14 @@
+<h2>Verify Complaint</h2>
+<p><strong>Title:</strong> {{ complaint[2] }}</p>
+<p><strong>Description:</strong> {{ complaint[3] }}</p>
+<p><strong>Location:</strong> {{ complaint[4] }}</p>
+<p><strong>Resolved Image:</strong></p>
+{% if complaint[7] %}
+<img src="{{ url_for('static', filename='uploads/' ~ complaint[7]) }}" width="300">
+{% else %}
+<p>No image uploaded yet.</p>
+{% endif %}
+
+<form method="POST">
+    <button type="submit">Mark as Verified / Resolved</button>
+</form>

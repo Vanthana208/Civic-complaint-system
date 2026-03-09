@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Leaderboard - Admin</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin_panel.css') }}">
+</head>
+<body>
+
+<!-- Sidebar -->
+<div class="sidebar">
+    <h2>Admin Panel</h2>
+    <a href="{{url_for('admin_dashboard')}}">Dashboard</a>
+    <a href="{{url_for('admin_complaints')}}">Complaints</a>
+    <a href="{{url_for('admin_users')}}">Users</a>
+    <a href="{{url_for('admin_add_workers')}}">Add Workers</a>
+    <a href="{{url_for('admin_leaderboard')}}" class="active">Leaderboard</a>
+
+    <div class="logout-btn">
+        <a href="{{ url_for('admin_logout') }}">Logout</a>
+    </div>
+</div>
+
+<!-- Main Content -->
+<div class="main">
+    <h2 class="page-title">Leaderboard</h2>
+
+    <div class="table-container">
+        <table>
+            <thead>
+                <tr>
+                    <th>Rank</th>
+                    <th>User</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for user in leaderboard %}
+                <tr>
+                    <td>
+                        <span class="rank-badge">{{ loop.index }}</span>
+                    </td>
+                    <td>{{ user[0] }}</td>
+                    <td>
+                        <span class="badge points">{{ user[1] }}</span>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+
+        </table>
+    </div>
+</div>
+
+</body>
+</html>
